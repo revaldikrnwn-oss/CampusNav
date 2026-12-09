@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const db = require('../db');
 const AppError = require('../errors');
+const { normalizeRole } = require('../roles');
 
 async function authenticate(req, res, next) {
   const header = req.get('authorization') || '';
@@ -14,7 +15,7 @@ async function authenticate(req, res, next) {
       [claims.sub]
     );
     if (!users.length) return next(new AppError(401, 'Akun tidak aktif atau tidak ditemukan.'));
-    req.user = users[0];
+    req.user = { ...users[0], role: normalizeRole(users[0].role) };
     next();
   } catch (error) {
     if (error instanceof jwt.JsonWebTokenError || error instanceof jwt.TokenExpiredError) {

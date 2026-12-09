@@ -4,6 +4,7 @@ const jwt = require('jsonwebtoken');
 const db = require('../db');
 const AppError = require('../errors');
 const { authenticate } = require('../middleware/auth');
+const { normalizeRole } = require('../roles');
 
 const router = express.Router();
 
@@ -21,6 +22,7 @@ router.post('/login', async (req, res, next) => {
     if (!user || !(await bcrypt.compare(password, user.password))) {
       throw new AppError(401, 'Username atau password salah.');
     }
+    user.role = normalizeRole(user.role);
     const token = jwt.sign(
       { sub: String(user.id), role: user.role },
       process.env.JWT_SECRET,

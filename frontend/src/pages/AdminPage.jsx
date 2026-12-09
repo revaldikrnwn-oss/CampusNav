@@ -55,7 +55,7 @@ const RESOURCES = {
 };
 
 const EMPTY = { buildings: [], rooms: [], categories: [], schedules: [] };
-const DEFAULT_CENTER = { latitude: '-2.0785', longitude: '106.079' };
+const DEFAULT_CENTER = { latitude: '-2.0709276', longitude: '106.0787598' };
 
 function LoginPage() {
   const navigate = useNavigate();

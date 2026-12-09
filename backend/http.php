@@ -35,9 +35,23 @@ function campusnav_request_json(): array
     return $data;
 }
 
+function campusnav_normalize_role(string $role): string
+{
+    $normalized = strtolower(trim($role));
+    return match ($normalized) {
+        'administrator', 'super admin', 'superadmin' => 'super_admin',
+        'admin', 'admin sarpras', 'admin-sarpras' => 'admin_sarpras',
+        default => $normalized,
+    };
+}
+
 function campusnav_normalize_row(array $row): array
 {
-    foreach (['id', 'building_id', 'category_id', 'lantai', 'room_id'] as $field) {
+    foreach ([
+        'id', 'building_id', 'category_id', 'lantai', 'room_id', 'schedule_id',
+        'from_node_id', 'to_node_id', 'is_active', 'is_bidirectional',
+        'total_buildings', 'total_rooms', 'total_route_points',
+    ] as $field) {
         if (array_key_exists($field, $row) && $row[$field] !== null) {
             $row[$field] = (int) $row[$field];
         }
@@ -46,6 +60,9 @@ function campusnav_normalize_row(array $row): array
         if (array_key_exists($field, $row) && $row[$field] !== null) {
             $row[$field] = (float) $row[$field];
         }
+    }
+    if (isset($row['role']) && is_string($row['role'])) {
+        $row['role'] = campusnav_normalize_role($row['role']);
     }
     return $row;
 }

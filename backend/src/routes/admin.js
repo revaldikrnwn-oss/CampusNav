@@ -10,9 +10,10 @@ const resources = {
   buildings: {
     roles: ['super_admin', 'admin_sarpras'],
     fields: ['kode_gedung', 'nama_gedung', 'deskripsi', 'latitude', 'longitude'],
+    dbFields: { deskripsi: 'description' },
     required: ['kode_gedung', 'nama_gedung', 'latitude', 'longitude'],
     spatial: true,
-    select: `SELECT id, kode_gedung, nama_gedung, deskripsi, latitude, longitude,
+    select: `SELECT id, kode_gedung, nama_gedung, description AS deskripsi, latitude, longitude,
                     ST_AsGeoJSON(boundary) AS boundary_geojson, created_at
              FROM buildings`
   },
@@ -120,7 +121,7 @@ router.post('/:resource', async (req, res, next) => {
         );
         params.push(data.latitude, data.longitude, data.latitude, data.longitude);
       } else if (!(resource.spatial && field === 'longitude')) {
-        columns.push(field);
+        columns.push(resource.dbFields?.[field] || field);
         placeholders.push('?');
         params.push(data[field]);
       }
@@ -163,7 +164,7 @@ router.put('/:resource/:id', async (req, res, next) => {
     }
     for (const field of fields) {
       if (!(resource.spatial && ['latitude', 'longitude'].includes(field))) {
-        assignments.push(`${field} = ?`);
+        assignments.push(`${resource.dbFields?.[field] || field} = ?`);
         params.push(data[field]);
       }
     }

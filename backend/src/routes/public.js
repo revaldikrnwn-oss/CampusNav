@@ -18,7 +18,7 @@ router.get('/categories', async (req, res, next) => {
 router.get('/map', async (req, res, next) => {
   try {
     const [buildings] = await db.execute(
-      `SELECT id, kode_gedung, nama_gedung, deskripsi, latitude, longitude,
+      `SELECT id, kode_gedung, nama_gedung, description AS deskripsi, latitude, longitude,
               ST_AsGeoJSON(boundary) AS boundary_geojson
        FROM buildings ORDER BY nama_gedung`
     );
