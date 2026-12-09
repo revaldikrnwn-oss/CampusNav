@@ -1316,7 +1316,7 @@
     $('#user-dashboard-logout').addEventListener('click', () => {
       localStorage.removeItem('campusnav-token');
       localStorage.removeItem('campusnav-user');
-      window.location.href = baseUrl;
+      window.location.replace(`${baseUrl}?page=admin/login`);
     });
   }
 

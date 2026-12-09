@@ -85,6 +85,7 @@ Use the resulting username and password at `http://localhost/CampusNav/?page=adm
 
 - Users can register at `http://localhost/CampusNav/?page=register`. Public registration always creates a regular `user` account; it cannot grant an admin role.
 - After signing in, regular users land on `?page=dashboard`; the map's **Dashboard** button returns them there, while admin/operator accounts go to `?page=admin`.
+- The user dashboard's **Keluar** button clears the saved login token and user data, then returns to the shared login page.
 - `operator` uses the shared admin dashboard and can manage rooms and schedules, including their map coordinates; it does not receive administrator-only modules.
 - `admin_sarpras` can manage buildings, rooms, categories, schedules, and regular user/operator accounts. It cannot grant or edit administrator roles.
 - `super_admin` can manage all campus data, navigation nodes/connections, and accounts, including administrator roles. Legacy role values `Administrator`, `Super Admin`, and `superadmin` are treated as `super_admin`; `admin`, `Admin Sarpras`, and `admin-sarpras` map to the restricted `admin_sarpras` role. The app prevents deleting or disabling the last active super admin and prevents an admin from disabling or deleting their own account.
